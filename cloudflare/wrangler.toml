@@ -1,0 +1,11 @@
+name = "ai-architect-map-cdn"
+main = "worker.js"
+compatibility_date = "2024-06-01"
+
+[vars]
+ORIGIN = "https://ai-architect-map-beryl.vercel.app"
+
+# 绑定自定义域名后取消注释并改成你的域名：
+# [[routes]]
+# pattern = "map.yourdomain.com/*"
+# zone_name = "yourdomain.com"
