@@ -1,14 +1,17 @@
 import { list, put } from "@vercel/blob";
 
-export function useBlobStorage() {
+/**
+ * 是否使用 Vercel Blob。
+ * - 本地：仅当配置了 BLOB_READ_WRITE_TOKEN
+ * - 线上（Vercel）：OIDC + BLOB_STORE_ID（VERCEL 环境变量由平台注入）
+ */
+export function useBlobStorage(): boolean {
   if (process.env.BLOB_READ_WRITE_TOKEN) return true;
-  if (
-    process.env.BLOB_STORE_ID &&
-    (process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL)
-  ) {
-    return true;
-  }
-  return Boolean(process.env.VERCEL);
+
+  const onVercel = process.env.VERCEL === "1" || process.env.VERCEL === "true";
+  if (onVercel && process.env.BLOB_STORE_ID) return true;
+
+  return false;
 }
 
 const persistQueues = new Map<string, Promise<void>>();
